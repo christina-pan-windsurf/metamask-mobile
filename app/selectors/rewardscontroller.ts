@@ -25,3 +25,26 @@ export const selectRewardsLastUpdated = createSelector(
   (rewardsControllerState: RewardsControllerState) =>
     rewardsControllerState?.lastUpdated,
 );
+
+/**
+ * Selector to get the subscription ID for a given account address
+ */
+export const selectSubscriptionIdForAccount = createSelector(
+  [
+    selectRewardsControllerState,
+    (_state: RootState, address: string) => address,
+  ],
+  (
+    rewardsControllerState: RewardsControllerState,
+    address: string,
+  ): string | null => {
+    if (!rewardsControllerState?.auth?.accountToSubscription) {
+      return null;
+    }
+    return (
+      rewardsControllerState.auth.accountToSubscription[
+        address.toLowerCase()
+      ] || null
+    );
+  },
+);
