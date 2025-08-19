@@ -28,12 +28,13 @@ const handleDirectFetch = async (url, method, headers, requestBody) => {
     });
 
     const responseBody = await response.text();
+
     return {
       statusCode: response.status,
       body: responseBody,
     };
   } catch (error) {
-    console.error('Error forwarding request:', url);
+    logger.error('Error forwarding request:', url);
     return {
       statusCode: 500,
       body: JSON.stringify({ error: 'Failed to forward request' }),
@@ -78,11 +79,17 @@ const isUrlAllowed = (url) => {
  *
  * @param {Object} events - The events to mock, organised by method.
  * @param {number} [port] - Optional port number. If not provided, a free port will be used.
+ * @param {boolean} [strictMockMode] - If true, fails on unmocked requests. If false, logs warnings.
  * @returns {Promise} Resolves to the running mock server.
  */
-export const startMockServer = async (events, port) => {
+export const startMockServer = async (events, port, strictMockMode = false) => {
   const mockServer = getLocal();
   port = port || (await portfinder.getPortPromise());
+
+  // Track live requests for strict mock mode
+  const liveRequests = [];
+  mockServer._strictMockMode = strictMockMode;
+  mockServer._liveRequests = liveRequests;
 
   try {
     await mockServer.start(port);
@@ -91,7 +98,7 @@ export const startMockServer = async (events, port) => {
     logger.error(`Failed to start mock server on port ${port}: ${error}`);
     throw new Error(`Failed to start mock server on port ${port}: ${error}`);
   }
-  console.log(`Mockttp server running at http://localhost:${port}`);
+  logger.info(`Mockttp server running at http://localhost:${port}`);
 
   await mockServer
     .forGet('/health-check')
@@ -107,14 +114,19 @@ export const startMockServer = async (events, port) => {
 
       // Find matching mock event
       const methodEvents = events[method] || [];
-      const matchingEvent = methodEvents.find(
-        (event) => event.urlEndpoint === urlEndpoint,
-      );
+      const matchingEvent = methodEvents.find((event) => {
+        // Regex matching for URL endpoints
+        if (event.urlEndpoint instanceof RegExp) {
+          return event.urlEndpoint.test(urlEndpoint);
+        }
+        // Default to exact string matching
+        return event.urlEndpoint === urlEndpoint;
+      });
 
       if (matchingEvent) {
-        console.log(`Mocking ${method} request to: ${urlEndpoint}`);
-        console.log(`Response status: ${matchingEvent.responseCode}`);
-        console.log('Response:', matchingEvent.response);
+        logger.info(`Mocking ${method} request to: ${urlEndpoint}`);
+        logger.info(`Response status: ${matchingEvent.responseCode}`);
+        logger.debug('Response:', matchingEvent.response);
 
         // For POST requests, verify the request body if specified
         if (method === 'POST' && matchingEvent.requestBody) {
@@ -144,13 +156,13 @@ export const startMockServer = async (events, port) => {
           const matches = _.isMatch(requestToCheck, expectedRequest);
 
           if (!matches) {
-            console.log('Request body validation failed:');
-            console.log(
+            logger.warn('Request body validation failed:');
+            logger.info(
               'Expected:',
               JSON.stringify(matchingEvent.requestBody, null, 2),
             );
-            console.log('Received:', JSON.stringify(requestBodyJson, null, 2));
-            console.log(
+            logger.info('Received:', JSON.stringify(requestBodyJson, null, 2));
+            logger.info(
               'Differences:',
               JSON.stringify(
                 _.differenceWith(
@@ -191,6 +203,15 @@ export const startMockServer = async (events, port) => {
         const errorMessage = `Request going to live server: ${updatedUrl}`;
         logger.warn(errorMessage);
         global.liveServerRequest = new Error(errorMessage);
+
+        // Track live request for strict mock mode
+        if (strictMockMode) {
+          liveRequests.push({
+            url: updatedUrl,
+            method,
+            timestamp: new Date().toISOString(),
+          });
+        }
       }
 
       return handleDirectFetch(
@@ -208,6 +229,15 @@ export const startMockServer = async (events, port) => {
       const errorMessage = `Request going to live server: ${request.url}`;
       logger.warn(errorMessage);
       global.liveServerRequest = new Error(errorMessage);
+
+      // Track live request for strict mock mode
+      if (strictMockMode) {
+        liveRequests.push({
+          url: request.url,
+          method: request.method,
+          timestamp: new Date().toISOString(),
+        });
+      }
     }
 
     return handleDirectFetch(
@@ -219,6 +249,27 @@ export const startMockServer = async (events, port) => {
   });
 
   return mockServer;
+};
+
+/**
+ * Validates strict mock mode by checking for live requests
+ * @param {import('mockttp').Mockttp} mockServer
+ * @throws {Error} If in strict mode and live requests were made
+ */
+export const validateStrictMockMode = (mockServer) => {
+  if (mockServer._strictMockMode && mockServer._liveRequests.length > 0) {
+    const requestsSummary = mockServer._liveRequests
+      .map(
+        (req, index) =>
+          `${index + 1}. [${req.method}] ${req.url} (${req.timestamp})`,
+      )
+      .join('\n');
+    throw new Error(
+      `Strict Mock Mode: Test made ${mockServer._liveRequests.length} unmocked request(s):\n${requestsSummary}\n\n` +
+        `These requests need to be mocked before enabling strict mode. ` +
+        `Check your test-specific mocks or add them to the default mocks.`,
+    );
+  }
 };
 
 /**
