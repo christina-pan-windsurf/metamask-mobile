@@ -179,7 +179,7 @@ exports[`Onboarding should render correctly 1`] = `
                 {
                   "alignItems": "center",
                   "alignSelf": "stretch",
-                  "backgroundColor": "#3c4d9d0f",
+                  "backgroundColor": "#3c4d9d1a",
                   "borderColor": "transparent",
                   "borderRadius": 12,
                   "borderWidth": 1,
@@ -338,6 +338,7 @@ exports[`Onboarding should render correctly with android 1`] = `
                   "color": "#3D065F",
                   "fontFamily": "MM Sans Regular",
                   "fontSize": 30,
+                  "fontWeight": "400",
                   "letterSpacing": 0,
                   "lineHeight": 30,
                   "marginVertical": 16,
@@ -390,6 +391,7 @@ exports[`Onboarding should render correctly with android 1`] = `
                     "color": "#ffffff",
                     "fontFamily": "Geist Medium",
                     "fontSize": 16,
+                    "fontWeight": "500",
                     "letterSpacing": 0,
                     "lineHeight": 24,
                   }
@@ -409,7 +411,7 @@ exports[`Onboarding should render correctly with android 1`] = `
                 {
                   "alignItems": "center",
                   "alignSelf": "stretch",
-                  "backgroundColor": "#3c4d9d0f",
+                  "backgroundColor": "#3c4d9d1a",
                   "borderColor": "transparent",
                   "borderRadius": 12,
                   "borderWidth": 1,
@@ -429,6 +431,7 @@ exports[`Onboarding should render correctly with android 1`] = `
                     "color": "#1C1E21",
                     "fontFamily": "Geist Medium",
                     "fontSize": 16,
+                    "fontWeight": "500",
                     "letterSpacing": 0,
                     "lineHeight": 24,
                   }
@@ -639,7 +642,7 @@ exports[`Onboarding should render correctly with large device and iphoneX 1`] = 
                 {
                   "alignItems": "center",
                   "alignSelf": "stretch",
-                  "backgroundColor": "#3c4d9d0f",
+                  "backgroundColor": "#3c4d9d1a",
                   "borderColor": "transparent",
                   "borderRadius": 12,
                   "borderWidth": 1,
@@ -869,7 +872,7 @@ exports[`Onboarding should render correctly with medium device and android 1`] =
                 {
                   "alignItems": "center",
                   "alignSelf": "stretch",
-                  "backgroundColor": "#3c4d9d0f",
+                  "backgroundColor": "#3c4d9d1a",
                   "borderColor": "transparent",
                   "borderRadius": 12,
                   "borderWidth": 1,

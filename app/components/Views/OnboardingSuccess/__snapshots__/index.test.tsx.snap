@@ -152,7 +152,7 @@ exports[`OnboardingSuccess route params successFlow is BACKED_UP_SRP renders mat
           <View
             style={
               {
-                "backgroundColor": "#3c4d9d0f",
+                "backgroundColor": "#3c4d9d1a",
                 "borderRadius": 8,
                 "paddingHorizontal": 16,
                 "paddingVertical": 16,
@@ -434,7 +434,7 @@ exports[`OnboardingSuccess route params successFlow is IMPORT_FROM_SEED_PHRASE r
           <View
             style={
               {
-                "backgroundColor": "#3c4d9d0f",
+                "backgroundColor": "#3c4d9d1a",
                 "borderRadius": 8,
                 "paddingHorizontal": 16,
                 "paddingVertical": 16,
@@ -716,7 +716,7 @@ exports[`OnboardingSuccess route params successFlow is NO_BACKED_UP_SRP renders 
           <View
             style={
               {
-                "backgroundColor": "#3c4d9d0f",
+                "backgroundColor": "#3c4d9d1a",
                 "borderRadius": 8,
                 "paddingHorizontal": 16,
                 "paddingVertical": 16,
@@ -998,7 +998,7 @@ exports[`OnboardingSuccessComponent renders matching snapshot when successFlow i
           <View
             style={
               {
-                "backgroundColor": "#3c4d9d0f",
+                "backgroundColor": "#3c4d9d1a",
                 "borderRadius": 8,
                 "paddingHorizontal": 16,
                 "paddingVertical": 16,
@@ -1280,7 +1280,7 @@ exports[`OnboardingSuccessComponent renders matching snapshot when successFlow i
           <View
             style={
               {
-                "backgroundColor": "#3c4d9d0f",
+                "backgroundColor": "#3c4d9d1a",
                 "borderRadius": 8,
                 "paddingHorizontal": 16,
                 "paddingVertical": 16,
@@ -1559,7 +1559,7 @@ exports[`OnboardingSuccessComponent renders matching snapshot when successFlow i
           <View
             style={
               {
-                "backgroundColor": "#3c4d9d0f",
+                "backgroundColor": "#3c4d9d1a",
                 "borderRadius": 8,
                 "paddingHorizontal": 16,
                 "paddingVertical": 16,
